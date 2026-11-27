@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GloDIS</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background-color: #101820;
+            color: white;
+            text-align: center;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin: -20px -20px 24px;
+            padding: 10px 24px;
+            background-color: #243746;
+            text-align: left;
+        }
+
+        .navbar h2 {
+            margin: 0;
+            color: white;
+            font-size: 22px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 18px;
+        }
+
+        .nav-links a {
+            color: #d4e0e8;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus-visible {
+            color: white;
+            text-decoration: underline;
+        }
+
+        #home,
+        #natural,
+        #manmade,
+        #more-catalogues,
+        #videos,
+        #safety,
+        #preparedness-kit,
+        #preparedness-timeline,
+        #emergency-contacts,
+        #disaster-summary {
+            scroll-margin-top: 84px;
+        }
+
+        .hero {
+            box-sizing: border-box;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #101820, #164e63, #243746);
+            border-radius: 16px;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 64px);
+            margin: 0 0 10px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            line-height: 1.8;
+            color: #d4e0e8;
+            margin: 0;
+        }
+
+        .type-intro {
+            max-width: 900px;
+            margin: 0 auto 20px;
+            color: #d4e0e8;
+            line-height: 1.6;
+        }
+
+        .disaster-summary {
+            max-width: 900px;
+            margin: 40px auto;
+            text-align: left;
+        }
+
+        .disaster-summary > h2 {
+            margin: 0 0 18px;
+            text-align: center;
+        }
+
+        .disaster-summary p {
+            margin: 0 0 16px;
+            color: #d4e0e8;
+            line-height: 1.7;
+        }
+
+        .disaster-summary strong {
+            color: #8bd3e6;
+        }
+
+        .disaster-gallery,
+        .video-gallery,
+        .safety-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: 24px auto;
+            text-align: left;
+        }
+
+        .disaster-card,
+        .safety-card {
+            overflow: hidden;
+            border-radius: 8px;
+            background-color: #243746;
+            border: 1px solid #344b5c;
+        }
+
+        .disaster-card img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            background-color: #394b59;
+        }
+
+        .catalogue-thumbnail,
+        .video-thumbnail {
+            display: block;
+            overflow: hidden;
+            margin: 0;
+            background-color: #182630;
+        }
+
+        .catalogue-thumbnail:focus-visible,
+        .video-thumbnail:focus-visible {
+            outline: 3px solid #8bd3e6;
+            outline-offset: -3px;
+        }
+
+        .catalogue-icon {
+            display: grid;
+            aspect-ratio: 16 / 9;
+            place-items: center;
+            background: linear-gradient(135deg, #164e63, #243746);
+            font-size: 48px;
+        }
+
+        .disaster-card h2,
+        .safety-card h3 {
+            margin: 12px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .disaster-card p,
+        .safety-card p {
+            margin: 0 12px 12px;
+            color: #d4e0e8;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .disaster-card a,
+        .footer-links a {
+            color: #c5d8e5;
+            text-decoration: none;
+        }
+
+        .disaster-card a {
+            display: block;
+            margin: 0 12px 12px;
+            font-size: 13px;
+        }
+
+        .manmade-catalogue .disaster-card {
+            overflow: hidden;
+        }
+
+        .video-card h3 {
+            margin: 12px 12px 6px;
+            font-size: 16px;
+            text-align: left;
+        }
+
+        .video-card p {
+            margin: 0 12px 12px;
+            color: #c5d8e5;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        .video-thumbnail {
+            position: relative;
+        }
+
+        .video-thumbnail::after {
+            content: "▶";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            display: grid;
+            width: 52px;
+            height: 36px;
+            place-items: center;
+            border-radius: 10px;
+            background: rgb(0 0 0 / 75%);
+            color: white;
+            font-size: 20px;
+            transform: translate(-50%, -50%);
+        }
+
+        .safety-card {
+            padding: 20px;
+            color: #d4e0e8;
+            line-height: 1.6;
+        }
+
+        .safety-card ul {
+            margin: 0 12px 12px;
+            padding-left: 20px;
+            color: #d4e0e8;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .safety-card a {
+            color: #c5d8e5;
+        }
+
+        .footer {
+            margin: 36px -20px -20px;
+            padding: 24px 20px;
+            border-top: 1px solid #344b5c;
+            background-color: #182630;
+            color: #d4e0e8;
+        }
+
+        .footer h2 {
+            margin: 0 0 6px;
+            color: white;
+        }
+
+        .footer p {
+            margin: 6px 0 16px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 20px;
+            margin: 16px 0;
+        }
+
+        .footer .copyright {
+            margin: 16px 0 0;
+            color: #9fb3c1;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            .disaster-gallery,
+            .video-gallery,
+            .safety-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .navbar {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 460px) {
+            .disaster-gallery,
+            .video-gallery,
+            .safety-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" aria-label="Main navigation">
+        <h2>GloDIS</h2>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#natural">Natural Disasters</a>
+            <a href="#manmade">Man-Made Disasters</a>
+            <a href="#more-catalogues">More Catalogues</a>
+            <a href="#disaster-summary">Disaster Overview</a>
+            <a href="#videos">Videos</a>
+            <a href="#safety">Safety Guidelines</a>
+        </div>
+    </nav>
+
+    <section class="hero" aria-labelledby="home">
+        <h1 id="home">GloDIS</h1>
+        <p>Welcome to GloDIS. Explore information, ideas, and resources in one place.</p>
+    </section>
+
+    <h2>Types of disasters</h2>
+    <p class="type-intro">A disaster is a severe disruption to a community or society, resulting from hazardous events interacting with conditions of vulnerability, causing widespread human, material, economic, or environmental losses. Disasters can be grouped by their causes.</p>
+
+    <section class="disaster-gallery" aria-label="Disaster types and explanations">
+        <article class="disaster-card type-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Flooded_building_and_tree_trunk_in_the_muddy_water_of_the_Mekong_in_Si_Phan_Don%2C_Laos%2C_September_2019.jpg/960px-Flooded_building_and_tree_trunk_in_the_muddy_water_of_the_Mekong_in_Si_Phan_Don%2C_Laos%2C_September_2019.jpg" alt="Floodwater surrounding a building in Laos" loading="lazy">
+            <h2>Natural disasters</h2>
+            <p>Hazards caused by natural Earth or climate processes. Examples include earthquakes, floods, storms, droughts, landslides, and volcanic eruptions.</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Flooded_building_and_tree_trunk_in_the_muddy_water_of_the_Mekong_in_Si_Phan_Don,_Laos,_September_2019.jpg">Photo source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card type-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Deepwater_Horizon_oil_spill_-_May_24%2C_2010.jpg/960px-Deepwater_Horizon_oil_spill_-_May_24%2C_2010.jpg" alt="Oil spreading in the sea after the Deepwater Horizon incident" loading="lazy">
+            <h2>Man-made disasters</h2>
+            <p>Events caused by human activity, accidents, or failures of technology and infrastructure. Examples include industrial accidents, oil spills, fires, and transport incidents.</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Deepwater_Horizon_oil_spill_-_May_24,_2010.jpg">Photo source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card type-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/F5_tornado_Elie_Manitoba_2007.jpg/960px-F5_tornado_Elie_Manitoba_2007.jpg" alt="Tornado near Elie, Manitoba" loading="lazy">
+            <h2>Meteorological disasters</h2>
+            <p>Hazards linked to severe atmospheric weather. Examples include tornadoes, hurricanes, cyclones, heatwaves, blizzards, and severe storms.</p>
+            <a href="https://commons.wikimedia.org/wiki/File:F5_tornado_Elie_Manitoba_2007.jpg">Photo source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card type-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Drought.jpg/960px-Drought.jpg" alt="Dry land during a drought" loading="lazy">
+            <h2>Climatological disasters</h2>
+            <p>Hazards that develop from long-lasting climate patterns or extremes. Examples include droughts, heatwaves, and climate-related wildfires.</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Drought.jpg">Photo source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card type-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Flooded_building_and_tree_trunk_in_the_muddy_water_of_the_Mekong_in_Si_Phan_Don%2C_Laos%2C_September_2019.jpg/960px-Flooded_building_and_tree_trunk_in_the_muddy_water_of_the_Mekong_in_Si_Phan_Don%2C_Laos%2C_September_2019.jpg" alt="Floodwater surrounding a building in Laos" loading="lazy">
+            <h2>Hydrological disasters</h2>
+            <p>Hazards involving the occurrence, movement, or overflow of water. Examples include river and coastal floods, flash floods, and tsunamis.</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Flooded_building_and_tree_trunk_in_the_muddy_water_of_the_Mekong_in_Si_Phan_Don,_Laos,_September_2019.jpg">Photo source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card type-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Stromboli_Eruption.jpg" alt="Stromboli volcano erupting" loading="lazy">
+            <h2>Geological disasters</h2>
+            <p>Hazards caused by processes in or on the Earth's crust. Examples include earthquakes, volcanic eruptions, landslides, and some tsunamis.</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Stromboli_Eruption.jpg">Photo source: Wikimedia Commons</a>
+        </article>
+    </section>
+
+    <h2 id="manmade">Types of man-made disasters</h2>
+    <section class="disaster-gallery manmade-catalogue" aria-label="Types of man-made disasters">
+        <article class="disaster-card example-card">
+            <a class="catalogue-thumbnail" href="https://commons.wikimedia.org/wiki/File:Hiroshima_aerial_view_after_atomic_bomb_8-1945.jpeg" target="_blank" rel="noopener noreferrer" aria-label="View Hiroshima after the atomic bombing">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Hiroshima_aerial_view_after_atomic_bomb_8-1945.jpeg/960px-Hiroshima_aerial_view_after_atomic_bomb_8-1945.jpeg" alt="Aerial view of Hiroshima after the atomic bombing in August 1945" loading="lazy">
+            </a>
+            <div class="card-description">
+                <h2>Atomic bombings of Hiroshima and Nagasaki</h2>
+                <p>On August 6 and 9, 1945, the United States dropped atomic bombs on Hiroshima and Nagasaki during World War II. The attacks devastated both cities, killed many civilians, and caused lasting harm from radiation.</p>
+                <a href="https://commons.wikimedia.org/wiki/File:Hiroshima_aerial_view_after_atomic_bomb_8-1945.jpeg">Photo source: Wikimedia Commons</a>
+            </div>
+        </article>
+        <article class="disaster-card example-card">
+            <a class="catalogue-thumbnail" href="https://commons.wikimedia.org/wiki/File:Deepwater_Horizon_oil_spill_-_May_24,_2010.jpg" target="_blank" rel="noopener noreferrer" aria-label="View Deepwater Horizon oil spill image source">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Deepwater_Horizon_oil_spill_-_May_24%2C_2010.jpg/960px-Deepwater_Horizon_oil_spill_-_May_24%2C_2010.jpg" alt="Oil spreading in the sea after the Deepwater Horizon incident" loading="lazy">
+            </a>
+            <div class="card-description">
+                <h2>Industrial accidents and oil spills</h2>
+                <p>Equipment failures, explosions, or leaks at industrial sites can release hazardous substances. The 2010 Deepwater Horizon accident caused a major oil spill in the Gulf of Mexico.</p>
+                <a href="https://commons.wikimedia.org/wiki/File:Deepwater_Horizon_oil_spill_-_May_24,_2010.jpg">Photo source: Wikimedia Commons</a>
+            </div>
+        </article>
+        <article class="disaster-card example-card">
+            <a class="catalogue-thumbnail" href="https://commons.wikimedia.org/wiki/File:Beirut_Explosion_Aftermath_PIA23692.jpg" target="_blank" rel="noopener noreferrer" aria-label="View Beirut port explosion image source">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Beirut_Explosion_Aftermath_PIA23692.jpg/960px-Beirut_Explosion_Aftermath_PIA23692.jpg" alt="Damage after the 2020 Beirut port explosion" loading="lazy">
+            </a>
+            <div class="card-description">
+                <h2>Fires and explosions</h2>
+                <p>Accidental fires or explosions can spread quickly and damage nearby buildings. The 2020 Beirut port explosion caused extensive damage across the city.</p>
+                <a href="https://commons.wikimedia.org/wiki/File:Beirut_Explosion_Aftermath_PIA23692.jpg">Photo source: Wikimedia Commons</a>
+            </div>
+        </article>
+    </section>
+
+    <h2 id="natural">Natural disasters</h2>
+    <section class="disaster-gallery" aria-label="Natural disasters">
+        <article class="disaster-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Flooded_building_and_tree_trunk_in_the_muddy_water_of_the_Mekong_in_Si_Phan_Don%2C_Laos%2C_September_2019.jpg/960px-Flooded_building_and_tree_trunk_in_the_muddy_water_of_the_Mekong_in_Si_Phan_Don%2C_Laos%2C_September_2019.jpg" alt="Floodwater surrounding a building in Laos" loading="lazy">
+            <h2>Flood</h2>
+            <p>When a river rises beyond its banks, water can spread into nearby homes, roads, and farmland.</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Flooded_building_and_tree_trunk_in_the_muddy_water_of_the_Mekong_in_Si_Phan_Don,_Laos,_September_2019.jpg">Photo source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Waldbrand-Bodenfeuer.jpg/960px-Waldbrand-Bodenfeuer.jpg" alt="Forest fire burning through woodland" loading="lazy">
+            <h2>Wildfire</h2>
+            <p>Uncontrolled fires can burn through forests, grasslands, and residential areas, causing severe environmental and economic damage.</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Waldbrand-Bodenfeuer.jpg">Photo source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/F5_tornado_Elie_Manitoba_2007.jpg/960px-F5_tornado_Elie_Manitoba_2007.jpg" alt="Tornado near Elie, Manitoba" loading="lazy">
+            <h2>Tornado</h2>
+            <p>A violently rotating column of air extending from a thunderstorm that can cause severe wind damage along its path.</p>
+            <a href="https://commons.wikimedia.org/wiki/File:F5_tornado_Elie_Manitoba_2007.jpg">Photo source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/%CE%9A%CE%B1%CF%84%CE%B1%CF%83%CF%84%CF%81%CE%BF%CF%86%CE%AD%CF%82_%CE%B1%CF%80%CF%8C_%CF%83%CE%B5%CE%B9%CF%83%CE%BC%CF%8C_28-9-2021_%CE%91%CF%81%CE%BA%CE%B1%CE%BB%CE%BF%CF%87%CF%8E%CF%81%CE%B9_0441.jpg/960px-%CE%9A%CE%B1%CF%84%CE%B1%CF%83%CF%84%CF%81%CE%BF%CF%86%CE%AD%CF%82_%CE%B1%CF%80%CF%8C_%CF%83%CE%B5%CE%B9%CF%83%CE%BC%CF%8C_28-9-2021_%CE%91%CF%81%CE%BA%CE%B1%CE%BB%CE%BF%CF%87%CF%8E%CF%81%CE%B9_0441.jpg" alt="Earthquake damage in Arkalochori" loading="lazy">
+            <h2>Earthquake</h2>
+            <p>Sudden shaking of the ground caused by movement along faults beneath the Earth's surface.</p>
+            <a href="https://commons.wikimedia.org/wiki/File:%CE%9A%CE%B1%CF%84%CE%B1%CF%83%CF%84%CF%81%CE%BF%CF%86%CE%AD%CF%82_%CE%B1%CF%80%CF%8C_%CF%83%CE%B5%CE%B9%CF%83%CE%BC%CF%8C_28-9-2021_%CE%91%CF%81%CE%BA%CE%B1%CE%BB%CE%BF%CF%87%CF%8E%CF%81%CE%B9_0441.jpg">Photo source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Dennis_2005-07-07_1550Z.jpg/960px-Dennis_2005-07-07_1550Z.jpg" alt="Hurricane Dennis as seen from above" loading="lazy">
+            <h2>Hurricane</h2>
+            <p>A large rotating tropical storm with intense winds and heavy rain that can cause severe damage.</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Dennis_2005-07-07_1550Z.jpg">Photo source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/47/2004_Indonesia_Tsunami_Complete.gif" alt="Animated map of the 2004 Indian Ocean tsunami" loading="lazy">
+            <h2>Tsunami</h2>
+            <p>A series of powerful ocean waves, often triggered by an underwater earthquake, that can inundate coastlines.</p>
+            <a href="https://commons.wikimedia.org/wiki/File:2004_Indonesia_Tsunami_Complete.gif">Photo source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Stromboli_Eruption.jpg" alt="Stromboli volcano erupting" loading="lazy">
+            <h2>Volcanic eruption</h2>
+            <p>Molten rock, ash, and gases erupt from a volcano, creating dangerous conditions for nearby people.</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Stromboli_Eruption.jpg">Photo source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Drought.jpg/960px-Drought.jpg" alt="Dry land during a drought" loading="lazy">
+            <h2>Drought</h2>
+            <p>Extended periods of abnormal dryness can devastate crops, water supplies, and ecosystems.</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Drought.jpg">Photo source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Maalihe_Tartus_Toomem%C3%A4el_2016._aasta_juulis..jpg/960px-Maalihe_Tartus_Toomem%C3%A4el_2016._aasta_juulis..jpg" alt="Landslide on Toomemägi hill in Tartu" loading="lazy">
+            <h2>Landslide</h2>
+            <p>Downslope movement of rock, soil, or debris can bury roads, homes, and communities.</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Maalihe_Tartus_Toomem%C3%A4el_2016._aasta_juulis..jpg">Photo source: Wikimedia Commons</a>
+        </article>
+    </section>
+
+    <section id="more-catalogues" aria-labelledby="more-catalogues-title">
+        <h2 id="more-catalogues-title">More disaster catalogues</h2>
+        <p class="type-intro">Explore additional weather, geological, human-caused, and biological hazards.</p>
+
+        <h3>Weather and geological hazards</h3>
+        <div class="disaster-gallery" aria-label="Additional weather and geological hazards">
+            <article class="disaster-card">
+                <div class="catalogue-icon" aria-hidden="true">❄️</div>
+                <h2>Avalanche</h2>
+                <p>A rapid flow of snow and ice down a slope that can bury people, roads, and buildings.</p>
+            </article>
+            <article class="disaster-card">
+                <div class="catalogue-icon" aria-hidden="true">🌨️</div>
+                <h2>Blizzard</h2>
+                <p>A severe snowstorm with strong winds and low visibility that can disrupt travel and expose people to dangerous cold.</p>
+            </article>
+            <article class="disaster-card">
+                <div class="catalogue-icon" aria-hidden="true">🌊</div>
+                <h2>Storm surge</h2>
+                <p>An abnormal rise in coastal water driven by a storm, which can flood low-lying areas.</p>
+            </article>
+            <article class="disaster-card">
+                <div class="catalogue-icon" aria-hidden="true">🌡️</div>
+                <h2>Heatwave</h2>
+                <p>A prolonged period of unusually high temperatures that can threaten health, strain power systems, and worsen drought.</p>
+            </article>
+            <article class="disaster-card">
+                <div class="catalogue-icon" aria-hidden="true">🕳️</div>
+                <h2>Sinkhole</h2>
+                <p>A sudden collapse of the ground, often caused by erosion or the breakdown of rock beneath the surface.</p>
+            </article>
+            <article class="disaster-card">
+                <div class="catalogue-icon" aria-hidden="true">⛈️</div>
+                <h2>Severe thunderstorm</h2>
+                <p>A storm that may bring damaging winds, hail, intense rainfall, and dangerous lightning.</p>
+            </article>
+        </div>
+
+        <h3>Human-caused and infrastructure hazards</h3>
+        <div class="disaster-gallery" aria-label="Additional human-caused and infrastructure hazards">
+            <article class="disaster-card">
+                <div class="catalogue-icon" aria-hidden="true">🚆</div>
+                <h2>Transport accidents</h2>
+                <p>Major road, rail, air, or maritime incidents can cause casualties, service disruption, and environmental damage.</p>
+            </article>
+            <article class="disaster-card">
+                <div class="catalogue-icon" aria-hidden="true">🏭</div>
+                <h2>Hazardous material release</h2>
+                <p>A leak or spill of toxic, flammable, or corrosive substances can endanger nearby communities and ecosystems.</p>
+            </article>
+            <article class="disaster-card">
+                <div class="catalogue-icon" aria-hidden="true">🌉</div>
+                <h2>Dam failure</h2>
+                <p>A structural failure or uncontrolled release of water can cause sudden flooding downstream.</p>
+            </article>
+            <article class="disaster-card">
+                <div class="catalogue-icon" aria-hidden="true">⚡</div>
+                <h2>Critical infrastructure outage</h2>
+                <p>Extended failures of power, water, communications, or transport systems can interrupt essential services.</p>
+            </article>
+        </div>
+
+        <h3>Biological hazards</h3>
+        <div class="disaster-gallery" aria-label="Biological hazards">
+            <article class="disaster-card">
+                <div class="catalogue-icon" aria-hidden="true">🦠</div>
+                <h2>Epidemic</h2>
+                <p>A disease outbreak that spreads quickly among people in a community or region and may overwhelm local health services.</p>
+            </article>
+            <article class="disaster-card">
+                <div class="catalogue-icon" aria-hidden="true">🌍</div>
+                <h2>Pandemic</h2>
+                <p>An epidemic that spreads across multiple countries or continents and affects many people.</p>
+            </article>
+            <article class="disaster-card">
+                <div class="catalogue-icon" aria-hidden="true">🌾</div>
+                <h2>Crop pest outbreak</h2>
+                <p>A rapid increase in crop-damaging pests can threaten harvests, livelihoods, and food supplies.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="disaster-summary" class="disaster-summary" aria-labelledby="disaster-summary-title">
+        <h2 id="disaster-summary-title">A detailed overview of disasters</h2>
+        <p>Disasters happen when a hazardous event seriously disrupts a community and the harm exceeds its ability to cope with its own resources. They may begin suddenly or develop over time. Their effects depend not only on the hazard, but also on people's exposure, local infrastructure, preparedness, and the support available to the community.</p>
+        <p><strong>Geological hazards:</strong> Earthquakes occur when built-up stress is released along faults, shaking the ground and sometimes triggering landslides, fires, or tsunamis. Volcanic eruptions can send out lava, ash, gases, and fast-moving flows. Landslides and sinkholes involve the sudden or gradual collapse or movement of ground, while avalanches are rapid flows of snow and ice. These events can damage buildings, block roads, disrupt utilities, and isolate communities.</p>
+        <p><strong>Water-related hazards:</strong> Floods cover normally dry land because of overflowing rivers, intense rainfall, coastal conditions, or failures of water infrastructure. Storm surges push seawater onto coasts during powerful storms. Tsunamis are a series of ocean waves most often caused by undersea earthquakes. Fast-moving or deep water can sweep away people and vehicles; contamination, erosion, and damage to homes and services may continue after the water recedes.</p>
+        <p><strong>Weather and climate hazards:</strong> Tornadoes, hurricanes and cyclones, severe thunderstorms, blizzards, and other storms bring dangerous winds, rain, lightning, hail, snow, or coastal flooding. Heatwaves can cause heat illness and strain water and electricity supplies. Drought develops over an extended period of unusually low water availability, threatening crops, livelihoods, and ecosystems. Wildfires may be influenced by heat, drought, wind, vegetation, and human activity, and smoke can affect health far beyond the burn area.</p>
+        <p><strong>Human-caused and technological disasters:</strong> Industrial accidents, oil spills, hazardous-material releases, fires, and explosions can expose people to toxic substances, burns, or structural damage and may contaminate land and water. Transport accidents can cause casualties and interrupt essential routes. Dam failures and outages affecting power, water, communications, or transport can create cascading emergencies. Nuclear events and acts of war, including atomic bombings, can cause immediate destruction and long-term health, environmental, and social consequences.</p>
+        <p><strong>Biological disasters:</strong> Epidemics are disease outbreaks that spread through a community or region; pandemics spread across countries or continents. Their effects can include illness, pressure on health services, interrupted education and work, and strain on supply chains. Crop pest outbreaks can damage harvests and threaten food supplies and livelihoods. Public-health guidance, monitoring, access to care, and clear communication help reduce harm.</p>
+        <p><strong>Disasters can also trigger one another:</strong> an earthquake may cause a tsunami or fires; a storm can produce flooding and power cuts; drought and heat can increase wildfire danger; and infrastructure damage can interrupt healthcare and communications. People with limited mobility, fewer resources, or homes in exposed areas may face greater risks. Planning for connected impacts helps communities respond more effectively.</p>
+        <p><strong>Remember:</strong> hazards are not all the same, and no single response fits every emergency. Follow instructions from local emergency services, use trusted alerts, and prepare for the hazards most likely in your area.</p>
+    </section>
+
+    <h2 id="videos">Disaster videos</h2>
+    <section class="video-gallery" aria-label="Videos about different disaster types">
+        <article class="disaster-card video-card">
+            <a class="video-thumbnail" href="https://commons.wikimedia.org/wiki/File:Aerial_video_of_the_aftermath_of_the_flood_in_Aqqala.webm" target="_blank" rel="noopener noreferrer" aria-label="Open flood aftermath video on Wikimedia Commons">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Aerial_video_of_the_aftermath_of_the_flood_in_Aqqala.webm/960px--Aerial_video_of_the_aftermath_of_the_flood_in_Aqqala.webm.jpg" alt="Flood aftermath in Aqqala video thumbnail" loading="lazy">
+            </a>
+            <h3>Flood aftermath in Aqqala</h3>
+            <p>Natural disaster footage</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Aerial_video_of_the_aftermath_of_the_flood_in_Aqqala.webm">Video source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card video-card">
+            <a class="video-thumbnail" href="https://commons.wikimedia.org/wiki/File:007_Volcano_eruption_of_Litli-Hr%C3%BAtur_in_Iceland_in_2023_Video_by_Giles_Laurent.webm" target="_blank" rel="noopener noreferrer" aria-label="Open volcanic eruption video on Wikimedia Commons">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/007_Volcano_eruption_of_Litli-Hr%C3%BAtur_in_Iceland_in_2023_Video_by_Giles_Laurent.webm/960px--007_Volcano_eruption_of_Litli-Hr%C3%BAtur_in_Iceland_in_2023_Video_by_Giles_Laurent.webm.jpg" alt="Volcanic eruption in Iceland video thumbnail" loading="lazy">
+            </a>
+            <h3>Volcanic eruption in Iceland</h3>
+            <p>Natural disaster footage</p>
+            <a href="https://commons.wikimedia.org/wiki/File:007_Volcano_eruption_of_Litli-Hr%C3%BAtur_in_Iceland_in_2023_Video_by_Giles_Laurent.webm">Video source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card video-card">
+            <a class="video-thumbnail" href="https://commons.wikimedia.org/wiki/File:Ring_camera_video_of_an_EF1_tornado_in_Newburgh,_Indiana.webm" target="_blank" rel="noopener noreferrer" aria-label="Open tornado video on Wikimedia Commons">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Ring_camera_video_of_an_EF1_tornado_in_Newburgh%2C_Indiana.webm/960px--Ring_camera_video_of_an_EF1_tornado_in_Newburgh%2C_Indiana.webm.jpg" alt="Tornado in Newburgh, Indiana video thumbnail" loading="lazy">
+            </a>
+            <h3>Tornado in Newburgh, Indiana</h3>
+            <p>Natural disaster footage</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Ring_camera_video_of_an_EF1_tornado_in_Newburgh,_Indiana.webm">Video source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card video-card">
+            <a class="video-thumbnail" href="https://commons.wikimedia.org/wiki/File:1964_Quake_-_The_Great_Alaska_Earthquake_-_Good_Friday_Earthquake.webm" target="_blank" rel="noopener noreferrer" aria-label="Open 1964 Alaska earthquake video on Wikimedia Commons">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/1964_Quake_-_The_Great_Alaska_Earthquake_-_Good_Friday_Earthquake.webm/960px--1964_Quake_-_The_Great_Alaska_Earthquake_-_Good_Friday_Earthquake.webm.jpg" alt="Historical footage about the 1964 Great Alaska earthquake" loading="lazy">
+            </a>
+            <h3>1964 Great Alaska earthquake</h3>
+            <p>Historical earthquake footage</p>
+            <a href="https://commons.wikimedia.org/wiki/File:1964_Quake_-_The_Great_Alaska_Earthquake_-_Good_Friday_Earthquake.webm">Video source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card video-card">
+            <a class="video-thumbnail" href="https://commons.wikimedia.org/wiki/File:Flood_in_Soan_river.webm" target="_blank" rel="noopener noreferrer" aria-label="Open Soan River flood video on Wikimedia Commons">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Flood_in_Soan_river.webm/330px--Flood_in_Soan_river.webm.jpg" alt="Flooding in the Soan River" loading="lazy">
+            </a>
+            <h3>Flood in the Soan River</h3>
+            <p>Flood footage</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Flood_in_Soan_river.webm">Video source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card video-card">
+            <a class="video-thumbnail" href="https://commons.wikimedia.org/wiki/File:Pika_Fire_from_Glacier_Point_Yosemite_CA_2023-07-15_18-46-56_1.webm" target="_blank" rel="noopener noreferrer" aria-label="Open Pika Fire video on Wikimedia Commons">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Pika_Fire_from_Glacier_Point_Yosemite_CA_2023-07-15_18-46-56_1.webm/960px--Pika_Fire_from_Glacier_Point_Yosemite_CA_2023-07-15_18-46-56_1.webm.jpg" alt="Pika Fire near Yosemite viewed from Glacier Point" loading="lazy">
+            </a>
+            <h3>Pika Fire near Yosemite</h3>
+            <p>Wildfire footage</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Pika_Fire_from_Glacier_Point_Yosemite_CA_2023-07-15_18-46-56_1.webm">Video source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card video-card">
+            <a class="video-thumbnail" href="https://commons.wikimedia.org/wiki/File:2019_China_Guizhou_Shuicheng_County_Jichang_Town_Landslide.webm" target="_blank" rel="noopener noreferrer" aria-label="Open China landslide video on Wikimedia Commons">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/2019_China_Guizhou_Shuicheng_County_Jichang_Town_Landslide.webm/500px--2019_China_Guizhou_Shuicheng_County_Jichang_Town_Landslide.webm.jpg" alt="Landslide in Jichang Town, Guizhou, China" loading="lazy">
+            </a>
+            <h3>2019 landslide in Guizhou, China</h3>
+            <p>Landslide footage</p>
+            <a href="https://commons.wikimedia.org/wiki/File:2019_China_Guizhou_Shuicheng_County_Jichang_Town_Landslide.webm">Video source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card video-card">
+            <a class="video-thumbnail" href="https://commons.wikimedia.org/wiki/File:Footage_of_the_Hindenburg_disaster_paired_with_Herb_Morrison%27s_report.webm" target="_blank" rel="noopener noreferrer" aria-label="Open Hindenburg disaster footage on Wikimedia Commons">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Footage_of_the_Hindenburg_disaster_paired_with_Herb_Morrison%27s_report.webm/250px--Footage_of_the_Hindenburg_disaster_paired_with_Herb_Morrison%27s_report.webm.jpg" alt="Historical footage of the Hindenburg disaster with a reporter's account" loading="lazy">
+            </a>
+            <h3>Hindenburg disaster</h3>
+            <p>Historical accident footage with a reporter's account</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Footage_of_the_Hindenburg_disaster_paired_with_Herb_Morrison%27s_report.webm">Video source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card video-card">
+            <a class="video-thumbnail" href="https://commons.wikimedia.org/wiki/File:Hurricane_Florence_Storm_Surge_Advisory.webm" target="_blank" rel="noopener noreferrer" aria-label="Open Hurricane Florence storm surge advisory video on Wikimedia Commons">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Hurricane_Florence_Storm_Surge_Advisory.webm/960px--Hurricane_Florence_Storm_Surge_Advisory.webm.jpg" alt="Storm surge advisory for Hurricane Florence" loading="lazy">
+            </a>
+            <h3>Hurricane Florence storm surge advisory</h3>
+            <p>Storm surge warning and preparedness</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Hurricane_Florence_Storm_Surge_Advisory.webm">Video source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card video-card">
+            <a class="video-thumbnail" href="https://commons.wikimedia.org/wiki/File:Tsunami_wavefield_for_the_2004_Sumatra-Andaman_earthquake.webm" target="_blank" rel="noopener noreferrer" aria-label="Open 2004 Sumatra-Andaman tsunami animation on Wikimedia Commons">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Tsunami_wavefield_for_the_2004_Sumatra-Andaman_earthquake.webm/500px--Tsunami_wavefield_for_the_2004_Sumatra-Andaman_earthquake.webm.jpg" alt="Animation of the tsunami wavefield from the 2004 Sumatra-Andaman earthquake" loading="lazy">
+            </a>
+            <h3>2004 Sumatra-Andaman tsunami</h3>
+            <p>Animation showing tsunami waves spreading across the Indian Ocean</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Tsunami_wavefield_for_the_2004_Sumatra-Andaman_earthquake.webm">Video source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card video-card">
+            <a class="video-thumbnail" href="https://commons.wikimedia.org/wiki/File:Fagradalsfjall_volcano_eruption_(helicopter_view).webm" target="_blank" rel="noopener noreferrer" aria-label="Open Fagradalsfjall volcano eruption video on Wikimedia Commons">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Fagradalsfjall_volcano_eruption_%28helicopter_view%29.webm/500px--Fagradalsfjall_volcano_eruption_%28helicopter_view%29.webm.jpg" alt="Helicopter view of an eruption at Fagradalsfjall volcano" loading="lazy">
+            </a>
+            <h3>Fagradalsfjall volcano eruption</h3>
+            <p>Aerial footage of a volcanic eruption in Iceland</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Fagradalsfjall_volcano_eruption_(helicopter_view).webm">Video source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card video-card">
+            <a class="video-thumbnail" href="https://commons.wikimedia.org/wiki/File:Taal_volcano_2021_eruption_captured_using_IP_camera.webm" target="_blank" rel="noopener noreferrer" aria-label="Open Taal volcano eruption video on Wikimedia Commons">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Taal_volcano_2021_eruption_captured_using_IP_camera.webm/960px--Taal_volcano_2021_eruption_captured_using_IP_camera.webm.jpg" alt="Taal volcano erupting in footage captured by an IP camera" loading="lazy">
+            </a>
+            <h3>Taal volcano eruption</h3>
+            <p>Camera footage of the 2021 eruption in the Philippines</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Taal_volcano_2021_eruption_captured_using_IP_camera.webm">Video source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card video-card">
+            <a class="video-thumbnail" href="https://commons.wikimedia.org/wiki/File:Azraq_flooding_May_2023.webm" target="_blank" rel="noopener noreferrer" aria-label="Open Azraq flooding video on Wikimedia Commons">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Azraq_flooding_May_2023.webm/500px--Azraq_flooding_May_2023.webm.jpg" alt="Flooding in Azraq in May 2023" loading="lazy">
+            </a>
+            <h3>Flooding in Azraq</h3>
+            <p>Footage of flooding in Jordan in May 2023</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Azraq_flooding_May_2023.webm">Video source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card video-card">
+            <a class="video-thumbnail" href="https://commons.wikimedia.org/wiki/File:2024_Kashmar_earthquake_10.webm" target="_blank" rel="noopener noreferrer" aria-label="Open Kashmar earthquake video on Wikimedia Commons">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/2024_Kashmar_earthquake_10.webm/960px--2024_Kashmar_earthquake_10.webm.jpg" alt="Footage related to the 2024 Kashmar earthquake in Iran" loading="lazy">
+            </a>
+            <h3>2024 Kashmar earthquake</h3>
+            <p>Earthquake footage from Kashmar, Iran</p>
+            <a href="https://commons.wikimedia.org/wiki/File:2024_Kashmar_earthquake_10.webm">Video source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card video-card">
+            <a class="video-thumbnail" href="https://commons.wikimedia.org/wiki/File:Wildfires_101-_How_NASA_Studies_Fires_in_a_Changing_World_(SVS14285_Wildfires_Smoke).webm" target="_blank" rel="noopener noreferrer" aria-label="Open NASA wildfire smoke video on Wikimedia Commons">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Wildfires_101-_How_NASA_Studies_Fires_in_a_Changing_World_%28SVS14285_Wildfires_Smoke%29.webm/960px--Wildfires_101-_How_NASA_Studies_Fires_in_a_Changing_World_%28SVS14285_Wildfires_Smoke%29.webm.jpg" alt="NASA explainer showing wildfire smoke and its effects" loading="lazy">
+            </a>
+            <h3>Wildfires and smoke</h3>
+            <p>NASA explainer on how wildfire smoke affects the atmosphere</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Wildfires_101-_How_NASA_Studies_Fires_in_a_Changing_World_(SVS14285_Wildfires_Smoke).webm">Video source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card video-card">
+            <a class="video-thumbnail" href="https://commons.wikimedia.org/wiki/File:Simpleshow_foundation_EN_avalanche_safety_part-1.webm" target="_blank" rel="noopener noreferrer" aria-label="Open avalanche safety video on Wikimedia Commons">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Simpleshow_foundation_EN_avalanche_safety_part-1.webm/960px--Simpleshow_foundation_EN_avalanche_safety_part-1.webm.jpg" alt="Illustrated explainer about avalanche safety" loading="lazy">
+            </a>
+            <h3>Avalanche safety</h3>
+            <p>Educational video about avalanche hazards and safety</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Simpleshow_foundation_EN_avalanche_safety_part-1.webm">Video source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card video-card">
+            <a class="video-thumbnail" href="https://commons.wikimedia.org/wiki/File:Urmia_lake_drought.webm" target="_blank" rel="noopener noreferrer" aria-label="Open Lake Urmia drought video on Wikimedia Commons">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Urmia_lake_drought.webm/500px--Urmia_lake_drought.webm.jpg" alt="Drought and shrinking water levels at Lake Urmia" loading="lazy">
+            </a>
+            <h3>Drought at Lake Urmia</h3>
+            <p>Footage showing drought conditions around Lake Urmia</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Urmia_lake_drought.webm">Video source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card video-card">
+            <a class="video-thumbnail" href="https://commons.wikimedia.org/wiki/File:2022_landslide_at_Birds_Hill.webm" target="_blank" rel="noopener noreferrer" aria-label="Open Birds Hill landslide video on Wikimedia Commons">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/2022_landslide_at_Birds_Hill.webm/500px--2022_landslide_at_Birds_Hill.webm.jpg" alt="Landslide at Birds Hill in 2022" loading="lazy">
+            </a>
+            <h3>2022 landslide at Birds Hill</h3>
+            <p>Footage of a landslide at Birds Hill</p>
+            <a href="https://commons.wikimedia.org/wiki/File:2022_landslide_at_Birds_Hill.webm">Video source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card video-card">
+            <a class="video-thumbnail" href="https://commons.wikimedia.org/wiki/File:Niscemi_landslide_-_flyover_12-Mar-2026.webm" target="_blank" rel="noopener noreferrer" aria-label="Open Niscemi landslide flyover video on Wikimedia Commons">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Niscemi_landslide_-_flyover_12-Mar-2026.webm/960px--Niscemi_landslide_-_flyover_12-Mar-2026.webm.jpg" alt="Aerial flyover of the Niscemi landslide on 12 March 2026" loading="lazy">
+            </a>
+            <h3>Niscemi landslide flyover</h3>
+            <p>Aerial footage of the March 2026 landslide in Niscemi, Italy</p>
+            <a href="https://commons.wikimedia.org/wiki/File:Niscemi_landslide_-_flyover_12-Mar-2026.webm">Video source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card video-card">
+            <a class="video-thumbnail" href="https://commons.wikimedia.org/wiki/File:2011_Smithville_tornado_Police_Station_CCTV.webm" target="_blank" rel="noopener noreferrer" aria-label="Open Smithville tornado footage on Wikimedia Commons">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/2011_Smithville_tornado_Police_Station_CCTV.webm/960px--2011_Smithville_tornado_Police_Station_CCTV.webm.jpg" alt="Police station CCTV footage related to the 2011 Smithville tornado" loading="lazy">
+            </a>
+            <h3>2011 Smithville tornado</h3>
+            <p>Security camera footage from Smithville, Mississippi</p>
+            <a href="https://commons.wikimedia.org/wiki/File:2011_Smithville_tornado_Police_Station_CCTV.webm">Video source: Wikimedia Commons</a>
+        </article>
+        <article class="disaster-card video-card">
+            <a class="video-thumbnail" href="https://commons.wikimedia.org/wiki/File:2019_Havana_tornado_security_camera_video.webm" target="_blank" rel="noopener noreferrer" aria-label="Open Havana tornado footage on Wikimedia Commons">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/2019_Havana_tornado_security_camera_video.webm/500px--2019_Havana_tornado_security_camera_video.webm.jpg" alt="Security camera footage related to the 2019 Havana tornado" loading="lazy">
+            </a>
+            <h3>2019 Havana tornado</h3>
+            <p>Security camera footage of the tornado in Havana, Cuba</p>
+            <a href="https://commons.wikimedia.org/wiki/File:2019_Havana_tornado_security_camera_video.webm">Video source: Wikimedia Commons</a>
+        </article>
+     </section>
+
+    <section id="safety" class="safety-section">
+        <h2>Disaster Safety Guidelines</h2>
+        <div class="safety-grid">
+            <article class="safety-card">
+                <h3>Earthquake Safety</h3>
+                <p>Drop, Cover, and Hold On. Stay away from windows and falling objects.</p>
+            </article>
+            <article class="safety-card">
+                <h3>Flood Safety</h3>
+                <p>Move to higher ground. Never walk or drive through floodwater.</p>
+            </article>
+            <article class="safety-card">
+                <h3>Fire Safety</h3>
+                <p>Evacuate using a safe exit. Never use elevators during a fire.</p>
+            </article>
+            <article class="safety-card">
+                <h3>Hurricane Safety</h3>
+                <p>Follow local alerts and evacuation orders. Shelter in a sturdy interior room away from windows, and avoid floodwater after the storm.</p>
+            </article>
+            <article class="safety-card">
+                <h3>Tornado Safety</h3>
+                <p>Go to a basement or small, windowless interior room on the lowest floor. Protect your head and neck, and do not shelter under an overpass.</p>
+            </article>
+            <article class="safety-card">
+                <h3>Wildfire Safety</h3>
+                <p>Leave early when authorities advise evacuation. Close windows and doors, take essential supplies, and avoid smoke where possible.</p>
+            </article>
+            <article class="safety-card">
+                <h3>Severe Storm Safety</h3>
+                <p>Go indoors and stay away from windows during lightning, strong winds, or hail. Unplug sensitive electronics if it is safe to do so.</p>
+            </article>
+            <article class="safety-card">
+                <h3>Extreme Heat Safety</h3>
+                <p>Drink water regularly, limit strenuous outdoor activity during the hottest hours, and check on people who may need help staying cool.</p>
+            </article>
+            <article class="safety-card">
+                <h3>Volcanic Ash Safety</h3>
+                <p>Follow official instructions, stay indoors when ash is falling, and wear a well-fitting mask and eye protection if you must go outside.</p>
+            </article>
+            <article class="safety-card">
+                <h3>Emergency Preparedness</h3>
+                <p>Keep water, food, medicines, a flashlight, and a first-aid kit ready. Make a household communication plan and know how to receive local alerts.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="preparedness-kit" aria-labelledby="preparedness-kit-title">
+        <h2 id="preparedness-kit-title">Emergency Preparedness Kit</h2>
+        <p class="type-intro">Prepare supplies for your household's needs and local hazards. Store them where they are easy to reach, and check them regularly.</p>
+        <div class="safety-grid">
+            <article class="safety-card">
+                <h3>Food and water</h3>
+                <ul>
+                    <li>Drinking water and non-perishable food</li>
+                    <li>Manual can opener and basic utensils</li>
+                    <li>Warm clothing, sturdy shoes, and a blanket</li>
+                </ul>
+            </article>
+            <article class="safety-card">
+                <h3>Health and essentials</h3>
+                <ul>
+                    <li>First-aid supplies and needed medicines</li>
+                    <li>Flashlight, spare batteries, and a charged power bank</li>
+                    <li>Personal hygiene supplies and items for infants or pets</li>
+                </ul>
+            </article>
+            <article class="safety-card">
+                <h3>Documents and communication</h3>
+                <ul>
+                    <li>Copies of identification and important documents in a waterproof pouch</li>
+                    <li>Battery-powered or hand-crank radio</li>
+                    <li>Written emergency contacts and some cash</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <section id="preparedness-timeline" aria-labelledby="preparedness-timeline-title">
+        <h2 id="preparedness-timeline-title">Disaster Preparedness Timeline</h2>
+        <div class="safety-grid">
+            <article class="safety-card">
+                <h3>Before</h3>
+                <p>Learn the hazards in your area, sign up for local alerts, prepare supplies, and agree on meeting places and an out-of-area contact.</p>
+            </article>
+            <article class="safety-card">
+                <h3>During</h3>
+                <p>Follow instructions from local authorities, use the safest shelter for the hazard, and contact loved ones when it is safe to do so.</p>
+            </article>
+            <article class="safety-card">
+                <h3>After</h3>
+                <p>Check for injuries and immediate dangers, avoid damaged buildings and downed power lines, and return only when authorities say it is safe.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="emergency-contacts" aria-labelledby="emergency-contacts-title">
+        <h2 id="emergency-contacts-title">Emergency Contacts and Reliable Information in India</h2>
+        <p class="type-intro">For an immediate emergency in India, call 112. Follow official national and local instructions, and keep important contacts written down with your emergency kit.</p>
+        <div class="safety-grid">
+            <article class="safety-card">
+                <h3>Emergency response: 112</h3>
+                <p>Call <a href="tel:112">112</a> for emergency assistance in India. You can also visit the Government of India's <a href="https://112.gov.in/" target="_blank" rel="noopener noreferrer">Emergency Response Support System</a>.</p>
+            </article>
+            <article class="safety-card">
+                <h3>Disaster preparedness: NDMA</h3>
+                <p>Find disaster preparedness guidance and safety advice from India's <a href="https://ndma.gov.in/" target="_blank" rel="noopener noreferrer">National Disaster Management Authority (NDMA)</a>.</p>
+            </article>
+            <article class="safety-card">
+                <h3>Weather warnings: IMD</h3>
+                <p>Check weather forecasts and warnings for India from the <a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener noreferrer">India Meteorological Department (IMD)</a>. Follow local authorities for instructions in your area.</p>
+            </article>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <h2>GloDIS</h2>
+        <p>Global Disaster Information System</p>
+        <nav class="footer-links" aria-label="Footer navigation">
+            <a href="#home">Home</a>
+            <a href="#natural">Natural Disasters</a>
+            <a href="#manmade">Man-Made Disasters</a>
+            <a href="#videos">Videos</a>
+            <a href="#safety">Safety Guidelines</a>
+        </nav>
+        <p class="copyright">Disaster information and awareness resources.</p>
+    </footer>
+</body>
+</html>
